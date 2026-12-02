@@ -1,883 +1,1113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mirza Arshi Abbas | Senior Java Developer</title>
-    <!-- FontAwesome & Google Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
-    
-    <style>
-        /* --- CORE VARS & THEME --- */
-        :root {
-            --bg-dark: #07090e;
-            --card-bg: rgba(15, 23, 42, 0.65);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --primary: #8b5cf6;
-            --primary-glow: rgba(139, 92, 246, 0.4);
-            --secondary: #06b6d4;
-            --accent: #ec4899;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* --- CANVAS PARTICLES BACKGROUND --- */
-        #bg-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* --- GLOWING CURSOR FOLLOWER --- */
-        .cursor-follower {
-            position: fixed;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            z-index: 0;
-            transition: transform 0.1s ease-out;
-        }
-
-        /* --- NAVIGATION --- */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(7, 9, 14, 0.75);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--card-border);
-            padding: 1.2rem 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-
-        nav {
-            display: flex;
-            gap: 2.5rem;
-            align-items: center;
-        }
-
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0%;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s ease;
-        }
-
-        nav a:hover { color: var(--text-main); }
-        nav a:hover::after { width: 100%; }
-
-        .btn-hire {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff !important;
-            padding: 0.6rem 1.4rem;
-            border-radius: 30px;
-            font-weight: 600 !important;
-            box-shadow: 0 0 20px var(--primary-glow);
-            transition: transform 0.3s, box-shadow 0.3s !important;
-        }
-
-        .btn-hire::after { display: none; }
-        .btn-hire:hover {
-            transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
-        }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            min-height: 100vh;
-            padding: 8rem 8% 4rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 750px;
-        }
-
-        .badge-pulse {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            background: rgba(139, 92, 246, 0.1);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            color: #a78bfa;
-            padding: 0.5rem 1.2rem;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-        }
-
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            background: #10b981;
-            border-radius: 50%;
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-
-        .hero h1 {
-            font-size: clamp(2.8rem, 5.5vw, 4.5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            letter-spacing: -1px;
-        }
-
-        .typing-text {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            border-right: 3px solid var(--primary);
-            white-space: nowrap;
-            animation: blink 0.75s step-end infinite;
-        }
-
-        @keyframes blink {
-            from, to { border-color: transparent }
-            50% { border-color: var(--primary); }
-        }
-
-        .hero h2 {
-            font-size: clamp(1.2rem, 2vw, 1.6rem);
-            color: var(--text-muted);
-            font-weight: 400;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 2.5rem;
-            line-height: 1.7;
-        }
-
-        .hero-ctas {
-            display: flex;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-main {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            padding: 0.9rem 2rem;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 600;
-            box-shadow: 0 10px 25px var(--primary-glow);
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .btn-main:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px var(--primary-glow);
-        }
-
-        .btn-glass {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            padding: 0.9rem 2rem;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 600;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .btn-glass:hover {
-            background: rgba(255, 255, 255, 0.08);
-            transform: translateY(-3px);
-        }
-
-        /* --- SECTIONS COMMON --- */
-        section {
-            padding: 7rem 8%;
-            position: relative;
-        }
-
-        .section-header {
-            margin-bottom: 4rem;
-        }
-
-        .section-header span {
-            font-family: 'Fira Code', monospace;
-            color: var(--secondary);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-top: 0.3rem;
-        }
-
-        /* --- ANIMATED TECH BADGES (NO PERCENTAGES) --- */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-box {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 2.2rem;
-            border-radius: 20px;
-            backdrop-filter: blur(12px);
-            transition: all 0.4s ease;
-        }
-
-        .skill-box:hover {
-            border-color: rgba(139, 92, 246, 0.4);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            transform: translateY(-4px);
-        }
-
-        .skill-box h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.8rem;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .skill-box h3 i { color: var(--primary); }
-
-        .tech-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-        }
-
-        .tech-badge {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--card-border);
-            padding: 0.75rem 1.1rem;
-            border-radius: 12px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: var(--text-main);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.7rem;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        /* Shimmer reflection animation */
-        .tech-badge::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.25), transparent);
-            transition: left 0.6s ease;
-        }
-
-        .tech-badge:hover {
-            border-color: var(--primary);
-            transform: translateY(-4px) scale(1.03);
-            box-shadow: 0 10px 20px var(--primary-glow);
-            background: rgba(139, 92, 246, 0.08);
-        }
-
-        .tech-badge:hover::before {
-            left: 100%;
-        }
-
-        .tech-badge i {
-            color: var(--secondary);
-            font-size: 1.1rem;
-            transition: transform 0.3s ease, color 0.3s ease;
-        }
-
-        .tech-badge:hover i {
-            transform: rotate(12deg) scale(1.15);
-            color: var(--primary);
-        }
-
-        /* --- WORK EXPERIENCE TIMELINE --- */
-        .timeline {
-            position: relative;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(180deg, var(--primary), var(--secondary), transparent);
-            transform: translateX(-50%);
-        }
-
-        .timeline-card {
-            width: 45%;
-            margin-bottom: 3rem;
-            position: relative;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 2rem;
-            border-radius: 20px;
-            backdrop-filter: blur(12px);
-            transition: all 0.3s ease;
-        }
-
-        .timeline-card:hover {
-            transform: scale(1.02);
-            border-color: var(--primary);
-        }
-
-        .timeline-card.left { left: 0; }
-        .timeline-card.right { left: 55%; }
-
-        .timeline-card::after {
-            content: '';
-            position: absolute;
-            top: 2rem;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--primary);
-            box-shadow: 0 0 15px var(--primary);
-        }
-
-        .timeline-card.left::after { right: -11.5%; }
-        .timeline-card.right::after { left: -11.5%; }
-
-        .time-badge {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.8rem;
-            color: var(--secondary);
-            margin-bottom: 0.5rem;
-            display: inline-block;
-        }
-
-        /* --- PROJECTS WITH 3D TILT EFFECT --- */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 2.2rem;
-            backdrop-filter: blur(12px);
-            position: relative;
-            overflow: hidden;
-            transition: all 0.1s ease-out;
-            transform-style: preserve-3d;
-            perspective: 1000px;
-        }
-
-        .project-card-content {
-            transform: translateZ(30px);
-        }
-
-        .project-tag {
-            font-size: 0.75rem;
-            font-family: 'Fira Code', monospace;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .project-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-        }
-
-        .project-features {
-            list-style: none;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-features li {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
-        }
-
-        .project-features li i {
-            color: var(--primary);
-            font-size: 0.8rem;
-            margin-top: 0.2rem;
-        }
-
-        .tech-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .pill {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            text-align: center;
-            padding: 4rem 8%;
-            border-top: 1px solid var(--card-border);
-            background: rgba(7, 9, 14, 0.95);
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .social-btn {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .social-btn:hover {
-            background: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 0 20px var(--primary-glow);
-        }
-
-        /* --- SCROLL REVEAL CLASS --- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* --- RESPONSIVE MOBILE FIXES --- */
-        @media (max-width: 900px) {
-            .timeline::before { left: 20px; }
-            .timeline-card { width: 100%; left: 0 !important; padding-left: 3rem; }
-            .timeline-card::after { left: 12px !important; }
-            header nav { display: none; }
-            .hero { padding-top: 7rem; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mirza Arshi Abbas | Java Spring Boot Microservices Developer</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060913',
+            surface: '#0d1324',
+            accent: '#38bdf8',
+            emeraldTech: '#10b981',
+            amberTech: '#f59e0b',
+          },
+          boxShadow: {
+            glass: '0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
+            glow: '0 0 28px rgba(56, 189, 248, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* Custom scrollbar & subtle glassmorphism refinements */
+    body {
+      background-color: #060913;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(9, 14, 28, 0.82));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 1rem;
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.7), 0 0 24px rgba(56, 189, 248, 0.12);
+    }
+
+    .grid-pattern {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
 </head>
-<body>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-    <!-- CANVAS ANIMATED BACKGROUND -->
-    <canvas id="bg-canvas"></canvas>
-    
-    <!-- MOUSE GLOW FOLLOWER -->
-    <div class="cursor-follower" id="cursor"></div>
+  <!-- Interactive 3D Microservices & Event-Stream Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-    <!-- HEADER -->
-    <header>
-        <a href="#" class="logo">MAA.dev</a>
-        <nav>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="mailto:abbasarshi1995@gmail.com" class="btn-hire">Contact Me</a>
-        </nav>
-    </header>
+  <!-- Toast / Message Banner (replaces alert()) -->
+  <div id="toast-banner" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 z-50 hidden max-w-sm glass-card border-sky-400/40 px-4 py-3 text-sm text-slate-100 shadow-glow transition-all duration-300">
+    <div class="flex items-center gap-3">
+      <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#hero" class="group flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/10 font-mono text-sm font-bold text-sky-300 transition group-hover:border-sky-400 group-hover:bg-sky-500/20">
+          MA
+        </div>
+        <div>
+          <div class="text-sm font-semibold tracking-tight text-white sm:text-base">Mirza Arshi Abbas</div>
+          <div class="font-mono text-[11px] text-sky-400">Spring Boot · Microservices · Kafka</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex" aria-label="Primary Navigation">
+        <a href="#highlights" class="transition hover:text-sky-400">Architecture</a>
+        <a href="#skills" class="transition hover:text-sky-400">Tech Stack</a>
+        <a href="#experience" class="transition hover:text-sky-400">Experience</a>
+        <a href="#education" class="transition hover:text-sky-400">Education</a>
+        <a href="#contact" class="rounded-lg border border-sky-400/40 bg-sky-500/15 px-3.5 py-2 text-sky-300 transition hover:bg-sky-500/25 hover:text-white">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+              class="rounded-xl border border-slate-700/80 bg-slate-900/80 p-2.5 text-slate-200 transition hover:border-sky-400/50 hover:text-sky-300 md:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-800/80 bg-slate-950/95 px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-2 text-sm font-medium text-slate-300">
+        <a href="#highlights" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70 hover:text-sky-300">Architecture & Highlights</a>
+        <a href="#skills" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70 hover:text-sky-300">Core Tech Stack</a>
+        <a href="#experience" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70 hover:text-sky-300">Work Experience</a>
+        <a href="#education" class="mobile-nav-link rounded-lg px-3 py-2.5 hover:bg-slate-800/70 hover:text-sky-300">Education & Languages</a>
+        <a href="#contact" class="mobile-nav-link rounded-lg bg-sky-500/15 px-3 py-2.5 text-sky-300 hover:bg-sky-500/25">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10">
 
     <!-- HERO SECTION -->
-    <section class="hero" id="about">
-        <div class="hero-content">
-            <div class="badge-pulse">
-                <span class="pulse-dot"></span> Available for Senior Backend Engineering Roles
+    <section id="hero" class="mx-auto max-w-7xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-8">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>5+ Years Enterprise Backend · Bangalore, India</span>
+          </div>
+
+          <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Mirza Arshi Abbas
+            <span class="mt-2 block bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl lg:text-4xl">
+              Java Spring Boot Microservices Developer
+            </span>
+          </h1>
+
+          <p class="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Designing and delivering resilient, event-driven backend systems and distributed microservices across
+            <span class="font-medium text-white">Telecom</span>,
+            <span class="font-medium text-white">Industrial Enterprise</span>,
+            <span class="font-medium text-white">Insurance</span>, and
+            <span class="font-medium text-white">Omnichannel Retail</span> domains using Java, Spring Boot,
+            Hibernate/JPA, Apache Kafka, Redis, Docker, Kubernetes, and AWS.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#experience"
+               class="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-glow transition hover:bg-sky-400">
+              <span>Explore Experience</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#contact"
+               class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-sky-400/50 hover:bg-slate-800/80">
+              <span>Contact & Links</span>
+            </a>
+            <button id="copy-email-hero" type="button"
+                    class="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 font-mono text-xs text-slate-300 transition hover:border-sky-400/40 hover:text-sky-300">
+              <span>abbasmirza3204@gmail.com</span>
+              <svg class="h-4 w-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Hero Architecture Card -->
+        <div class="lg:col-span-4">
+          <div class="glass-card grid-pattern space-y-5 p-6">
+            <div class="flex items-center justify-between border-b border-slate-800/90 pb-3.5">
+              <span class="font-mono text-xs uppercase tracking-wider text-sky-400">System Topology</span>
+              <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] text-emerald-300">3D Live Mesh</span>
             </div>
-            <h1>Mirza Arshi Abbas</h1>
-            <h2>Senior <span class="typing-text" id="type-target"></span></h2>
-            <p>
-                Results-driven developer with <strong>5+ years of enterprise experience</strong> designing high-throughput microservice architectures, real-time Kafka event engines, and resilient RESTful APIs across Banking, Healthcare, and Insurance domains.
+
+            <div class="space-y-3 text-xs font-mono">
+              <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2.5">
+                <span class="text-slate-400">Core Runtime</span>
+                <span class="text-sky-300">Java · Spring Boot · JPA</span>
+              </div>
+              <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2.5">
+                <span class="text-slate-400">Event Streaming</span>
+                <span class="text-emerald-300">Apache Kafka · RabbitMQ</span>
+              </div>
+              <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2.5">
+                <span class="text-slate-400">Data & Cache</span>
+                <span class="text-amber-300">MySQL · MongoDB · Redis</span>
+              </div>
+              <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2.5">
+                <span class="text-slate-400">Cloud & Orchestration</span>
+                <span class="text-purple-300">AWS · Docker · K8s · GCP</span>
+              </div>
+            </div>
+
+            <p class="text-xs leading-relaxed text-slate-400">
+              Move your cursor or scroll to inspect the interactive 3D cluster nodes and event streams in the background.
             </p>
-            <div class="hero-ctas">
-                <a href="mailto:abbasarshi1995@gmail.com" class="btn-main">
-                    <i class="fa-solid fa-paper-plane"></i> Get In Touch
-                </a>
-                <a href="https://linkedin.com/in/arshiabbasmirza" target="_blank" class="btn-glass">
-                    <i class="fa-brands fa-linkedin"></i> LinkedIn
-                </a>
-            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- TECHNICAL SKILLS & ANIMATED SHIMMER BADGES -->
-    <section id="skills" class="reveal">
-        <div class="section-header">
-            <span>// Tech Stack</span>
-            <h2>Core Competencies</h2>
+    <!-- RESUME & ARCHITECTURE HIGHLIGHTS -->
+    <section id="highlights" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-400">Resume & Architecture Analysis</p>
+          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Production Impact & Engineering Pillars</h2>
         </div>
-        <div class="skills-container">
+        <p class="max-w-md text-sm text-slate-400">
+          Synthesized from enterprise backend delivery across Telecom, Industrial Documentation, Insurance, and Retail.
+        </p>
+      </div>
 
-            <div class="skill-box">
-                <h3><i class="fa-solid fa-code"></i> Backend Ecosystem</h3>
-                <div class="tech-grid">
-                    <div class="tech-badge"><i class="fa-brands fa-java"></i> Java 8 / Core Java</div>
-                    <div class="tech-badge"><i class="fa-solid fa-leaf"></i> Spring Boot</div>
-                    <div class="tech-badge"><i class="fa-solid fa-cubes"></i> Microservices</div>
-                    <div class="tech-badge"><i class="fa-solid fa-shield-halved"></i> Spring Security</div>
-                    <div class="tech-badge"><i class="fa-solid fa-database"></i> Spring Data JPA</div>
-                    <div class="tech-badge"><i class="fa-solid fa-gears"></i> RESTful APIs</div>
-                </div>
-            </div>
-
-            <div class="skill-box">
-                <h3><i class="fa-solid fa-network-wired"></i> Distributed & Cloud</h3>
-                <div class="tech-grid">
-                    <div class="tech-badge"><i class="fa-solid fa-bolt"></i> Apache Kafka</div>
-                    <div class="tech-badge"><i class="fa-solid fa-envelope-open-text"></i> RabbitMQ</div>
-                    <div class="tech-badge"><i class="fa-brands fa-docker"></i> Docker</div>
-                    <div class="tech-badge"><i class="fa-solid fa-dharmachakra"></i> Kubernetes (EKS)</div>
-                    <div class="tech-badge"><i class="fa-brands fa-aws"></i> AWS Cloud</div>
-                    <div class="tech-badge"><i class="fa-solid fa-infinity"></i> CI/CD Pipelines</div>
-                </div>
-            </div>
-
-            <div class="skill-box">
-                <h3><i class="fa-solid fa-database"></i> Databases & Tools</h3>
-                <div class="tech-grid">
-                    <div class="tech-badge"><i class="fa-solid fa-server"></i> MySQL</div>
-                    <div class="tech-badge"><i class="fa-solid fa-leaf"></i> MongoDB</div>
-                    <div class="tech-badge"><i class="fa-brands fa-git-alt"></i> Git Version Control</div>
-                    <div class="tech-badge"><i class="fa-solid fa-box-open"></i> Apache Maven</div>
-                    <div class="tech-badge"><i class="fa-solid fa-vial"></i> JUnit & Mockito</div>
-                </div>
-            </div>
-
+      <!-- Impact Metrics Strip -->
+      <div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="glass-card glass-card-hover p-5">
+          <div class="font-mono text-xs text-slate-400">Experience</div>
+          <div class="mt-1 text-3xl font-extrabold text-white">5+ <span class="text-base font-semibold text-sky-400">Years</span></div>
+          <p class="mt-1.5 text-xs text-slate-400">Microservices, REST APIs & enterprise workflows</p>
         </div>
+
+        <div class="glass-card glass-card-hover p-5">
+          <div class="font-mono text-xs text-slate-400">Error Reduction</div>
+          <div class="mt-1 text-3xl font-extrabold text-emerald-400">-30%</div>
+          <p class="mt-1.5 text-xs text-slate-400">System errors reduced via production release at Walmart Inc.</p>
+        </div>
+
+        <div class="glass-card glass-card-hover p-5">
+          <div class="font-mono text-xs text-slate-400">Performance Gain</div>
+          <div class="mt-1 text-3xl font-extrabold text-sky-400">+25%</div>
+          <p class="mt-1.5 text-xs text-slate-400">Application performance boost with Redis caching & tuning</p>
+        </div>
+
+        <div class="glass-card glass-card-hover p-5">
+          <div class="font-mono text-xs text-slate-400">Enterprise Domains</div>
+          <div class="mt-1 text-3xl font-extrabold text-amber-400">4</div>
+          <p class="mt-1.5 text-xs text-slate-400">Telecom, Industrial Enterprise, Insurance & Retail</p>
+        </div>
+      </div>
+
+      <!-- Architectural Analysis Cards -->
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="glass-card glass-card-hover p-6">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 font-mono text-sm font-bold text-sky-300">
+            01
+          </div>
+          <h3 class="text-lg font-semibold text-white">Microservices & Domain Decomposition</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Decomposed business capabilities into cohesive Java & Spring Boot services—covering telecom customer/plan lifecycle,
+            document governance, claims verification, and retail product, cart, order, inventory, and payment services.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-hover p-6">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 font-mono text-sm font-bold text-emerald-300">
+            02
+          </div>
+          <h3 class="text-lg font-semibold text-white">Event-Driven Messaging & Low Latency</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Implemented asynchronous Apache Kafka producers, consumers, and listeners alongside RabbitMQ patterns for
+            decoupled service requests, inventory sync, and claims triggers, paired with Redis for hot catalog/stock reads.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-hover p-6">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 font-mono text-sm font-bold text-amber-300">
+            03
+          </div>
+          <h3 class="text-lg font-semibold text-white">Cloud Containers, Data & Quality</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Delivered containerized workloads on AWS with Docker, Kubernetes, and Jenkins across MySQL and MongoDB stores,
+            backed by Spring Security, sensitive data protection, and unit testing with JUnit & Mockito.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <!-- TIMELINE WORK EXPERIENCE -->
-    <section id="experience" class="reveal">
-        <div class="section-header">
-            <span>// Career Progression</span>
-            <h2>Professional Experience</h2>
+    <!-- CORE TECH STACK SECTION -->
+    <section id="skills" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-400">Core Tech Stack</p>
+          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Technologies & Engineering Toolkit</h2>
         </div>
-        <div class="timeline">
-            <div class="timeline-card left">
-                <span class="time-badge">04/2025 - 07/2025</span>
-                <h3>Siemens</h3>
-                <p style="color: var(--secondary); font-weight: 600; margin-bottom: 0.8rem;">Software Engineer</p>
-                <p style="color: var(--text-muted); font-size: 0.95rem;">
-                    Architected document management microservices, optimized batch file upload processing, and built high-performance export engines.
-                </p>
-            </div>
-            <div class="timeline-card right">
-                <span class="time-badge">05/2020 - 04/2025</span>
-                <h3>Infosys</h3>
-                <p style="color: var(--primary); font-weight: 600; margin-bottom: 0.8rem;">Software Engineer</p>
-                <p style="color: var(--text-muted); font-size: 0.95rem;">
-                    Engineered mission-critical systems for HSBC Bank, AIG, and AmerisourceBergen with event-driven messaging and automated CI/CD pipelines.
-                </p>
-            </div>
+
+        <!-- Category Filter Buttons -->
+        <div id="skill-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter Tech Stack">
+          <button data-filter="all" type="button"
+                  class="skill-filter-btn rounded-lg border border-sky-400 bg-sky-500/20 px-3.5 py-1.5 font-mono text-xs font-medium text-sky-200 transition">
+            All (16)
+          </button>
+          <button data-filter="backend" type="button"
+                  class="skill-filter-btn rounded-lg border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-sky-400/50 hover:text-white">
+            Backend & UI
+          </button>
+          <button data-filter="messaging" type="button"
+                  class="skill-filter-btn rounded-lg border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-sky-400/50 hover:text-white">
+            Messaging & Data
+          </button>
+          <button data-filter="cloud" type="button"
+                  class="skill-filter-btn rounded-lg border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-sky-400/50 hover:text-white">
+            Cloud & QA
+          </button>
         </div>
+      </div>
+
+      <!-- Tech Cards Grid (Populated cleanly via JS) -->
+      <div id="skills-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
     </section>
 
-    <!-- FEATURED PROJECTS WITH TILT -->
-    <section id="projects" class="reveal">
-        <div class="section-header">
-            <span>// Portfolio</span>
-            <h2>Key Enterprise Projects</h2>
-        </div>
-        <div class="projects-grid">
+    <!-- INTERACTIVE WORK EXPERIENCE SECTION -->
+    <section id="experience" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-widest text-sky-400">Work Experience</p>
+        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Enterprise Projects & Roles</h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-400">
+          Select a project or client engagement below to inspect modules delivered, architectural responsibilities, and stack details.
+        </p>
+      </div>
 
-            <!-- PROJECT 1: SIEMENS (SIMPLIFIED) -->
-            <div class="project-card">
-                <div class="project-card-content">
-                    <div class="project-tag">Siemens • Enterprise Tool</div>
-                    <h3>Product Documentation Tool (PDT)</h3>
-                    <p>Document management engine performing bulk file uploads, automated processing, and dynamic report exports.</p>
-                    <ul class="project-features">
-                        <li><i class="fa-solid fa-angle-right"></i> Custom Spring Data JPA batch optimization for handling 5,000+ files.</li>
-                        <li><i class="fa-solid fa-angle-right"></i> High-throughput streaming export engines supporting multi-format files (Excel/ZIP).</li>
-                    </ul>
-                    <div class="tech-pills">
-                        <span class="pill">Spring Boot</span>
-                        <span class="pill">Java 8</span>
-                        <span class="pill">AWS</span>
-                        <span class="pill">MySQL</span>
-                    </div>
-                </div>
-            </div>
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Left Selector Tabs -->
+        <div id="experience-tabs" class="space-y-3 lg:col-span-4" role="tablist" aria-label="Work Experience Projects"></div>
 
-            <!-- PROJECT 2 -->
-            <div class="project-card">
-                <div class="project-card-content">
-                    <div class="project-tag">HSBC Bank • Compliance Engine</div>
-                    <h3>Customer Due Diligence (CDD)</h3>
-                    <p>Real-time streaming KYC review system consolidating high-volume transaction data across core banking applications.</p>
-                    <ul class="project-features">
-                        <li><i class="fa-solid fa-angle-right"></i> Event-driven pub/sub architecture using Kafka & RabbitMQ.</li>
-                        <li><i class="fa-solid fa-angle-right"></i> Orchestrated containers on AWS Kubernetes (EKS) clusters.</li>
-                    </ul>
-                    <div class="tech-pills">
-                        <span class="pill">Microservices</span>
-                        <span class="pill">Kafka</span>
-                        <span class="pill">Kubernetes</span>
-                        <span class="pill">MongoDB</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PROJECT 3 -->
-            <div class="project-card">
-                <div class="project-card-content">
-                    <div class="project-tag">AIG • Insurance Hub</div>
-                    <h3>Operational Data Store (ODS)</h3>
-                    <p>Centralized insurance data repository maintaining atomic-level transaction data for claims and policy lifecycles.</p>
-                    <ul class="project-features">
-                        <li><i class="fa-solid fa-angle-right"></i> Standardized Kafka messaging, removing point-to-point application coupling.</li>
-                        <li><i class="fa-solid fa-angle-right"></i> Automated Jenkins CI/CD deployment pipelines.</li>
-                    </ul>
-                    <div class="tech-pills">
-                        <span class="pill">Core Java</span>
-                        <span class="pill">Kafka</span>
-                        <span class="pill">Docker</span>
-                        <span class="pill">Jenkins</span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+        <!-- Right Detail Panel -->
+        <div id="experience-detail" class="glass-card p-6 sm:p-8 lg:col-span-8" role="tabpanel"></div>
+      </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="social-links">
-            <a href="https://linkedin.com/in/arshiabbasmirza" target="_blank" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="mailto:abbasarshi1995@gmail.com" class="social-btn"><i class="fa-solid fa-envelope"></i></a>
-            <a href="tel:+918105405542" class="social-btn"><i class="fa-solid fa-phone"></i></a>
-        </div>
-        <p>Mirza Arshi Abbas • Java Spring Boot Microservices Developer</p>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Bangalore, Karnataka, India</p>
-    </footer>
+    <!-- EDUCATION & LANGUAGES SECTION -->
+    <section id="education" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Education -->
+        <div class="glass-card p-6 sm:p-8 lg:col-span-7">
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-400">Education</p>
+          <h2 class="mt-1 text-2xl font-bold text-white">Academic Background</h2>
 
-    <!-- INTERACTIVE ANIMATIONS SCRIPT -->
-    <script>
-        // 1. CANVAS PARTICLES ANIMATION
+          <div class="mt-6 space-y-5">
+            <div class="rounded-xl border border-slate-800/90 bg-slate-950/60 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-semibold text-white sm:text-lg">Master of Computer Applications (MCA)</h3>
+                <span class="rounded-md bg-sky-500/15 px-2.5 py-1 font-mono text-xs text-sky-300">2015 – 2018</span>
+              </div>
+              <p class="mt-1 text-sm text-slate-300">Bangalore University</p>
+              <p class="mt-2 font-mono text-xs text-emerald-400">CGPA: 7.11</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-800/90 bg-slate-950/60 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-semibold text-white sm:text-lg">Bachelor of Computer Applications (BCA)</h3>
+                <span class="rounded-md bg-sky-500/15 px-2.5 py-1 font-mono text-xs text-sky-300">2012 – 2015</span>
+              </div>
+              <p class="mt-1 text-sm text-slate-300">Bangalore University</p>
+              <p class="mt-2 font-mono text-xs text-emerald-400">CGPA: 6.21</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Languages & Location -->
+        <div class="glass-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">Languages & Base</p>
+            <h2 class="mt-1 text-2xl font-bold text-white">Communication</h2>
+            <p class="mt-2 text-sm text-slate-400">
+              Fluent across technical English and regional Indian languages in Bengaluru, Karnataka.
+            </p>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div class="rounded-xl border border-slate-800 bg-slate-950/65 p-3.5">
+                <div class="text-sm font-semibold text-white">English</div>
+                <div class="mt-0.5 font-mono text-[11px] text-slate-400">Read · Write · Speak</div>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/65 p-3.5">
+                <div class="text-sm font-semibold text-white">Hindi</div>
+                <div class="mt-0.5 font-mono text-[11px] text-slate-400">Read · Write · Speak</div>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/65 p-3.5">
+                <div class="text-sm font-semibold text-white">Kannada</div>
+                <div class="mt-0.5 font-mono text-[11px] text-slate-400">Read · Write · Speak</div>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/65 p-3.5">
+                <div class="text-sm font-semibold text-white">Urdu</div>
+                <div class="mt-0.5 font-mono text-[11px] text-slate-400">Read · Write · Speak</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-xl border border-sky-500/20 bg-sky-500/10 p-4 font-mono text-xs text-sky-200">
+            Location: Bangalore, Karnataka, India
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="mx-auto max-w-7xl px-4 pt-14 pb-24 sm:px-6 lg:px-8">
+      <div class="glass-card p-6 sm:p-10">
+        <div class="grid items-center gap-8 lg:grid-cols-12">
+          <div class="space-y-4 lg:col-span-7">
+            <p class="font-mono text-xs uppercase tracking-widest text-sky-400">Get In Touch</p>
+            <h2 class="text-2xl font-bold text-white sm:text-3xl">
+              Let’s Build Scalable Backend & Microservices Systems
+            </h2>
+            <p class="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Open to Senior Backend Engineer, Java Microservices Developer, and distributed systems engineering opportunities.
+              Reach out directly via email, phone, or LinkedIn.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="mailto:abbasmirza3204@gmail.com"
+                 class="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400">
+                <span>Email Mirza</span>
+              </a>
+              <a href="https://linkedin.com/in/arshiabbasmirza" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-400/50 hover:bg-slate-800">
+                <span>LinkedIn Profile</span>
+                <svg class="h-4 w-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="space-y-3.5 lg:col-span-5">
+            <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+              <div>
+                <div class="font-mono text-[11px] uppercase text-slate-400">Email</div>
+                <div class="mt-0.5 font-mono text-sm text-sky-300">abbasmirza3204@gmail.com</div>
+              </div>
+              <button type="button" data-copy="abbasmirza3204@gmail.com"
+                      class="copy-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-200 transition hover:border-sky-400 hover:text-sky-300">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+              <div>
+                <div class="font-mono text-[11px] uppercase text-slate-400">Phone</div>
+                <div class="mt-0.5 font-mono text-sm text-emerald-300">+91 9108253204</div>
+              </div>
+              <button type="button" data-copy="+91 9108253204"
+                      class="copy-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-200 transition hover:border-sky-400 hover:text-sky-300">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/75 p-4">
+              <div>
+                <div class="font-mono text-[11px] uppercase text-slate-400">LinkedIn</div>
+                <div class="mt-0.5 truncate font-mono text-xs text-slate-200 sm:text-sm">linkedin.com/in/arshiabbasmirza</div>
+              </div>
+              <a href="https://linkedin.com/in/arshiabbasmirza" target="_blank" rel="noopener noreferrer"
+                 class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs text-sky-300 transition hover:border-sky-400">
+                Open
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-800/80 bg-slate-950/80 py-6 text-center font-mono text-xs text-slate-400">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <span>Mirza Arshi Abbas · Java Spring Boot Microservices Developer</span>
+      <span>Bangalore, India · Built with Three.js & Tailwind CSS</span>
+    </div>
+  </footer>
+
+  <!-- Portfolio Data & Interactive UI Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. TECH STACK DATA (16 core technologies from resume)
+      // -----------------------------------------------------------------------
+      const SKILLS = [
+        { name: 'Java', category: 'backend', tag: 'Core & J2EE', desc: 'Enterprise object-oriented & concurrent backend development.' },
+        { name: 'Spring Boot', category: 'backend', tag: 'Microservices', desc: 'Rapid, production-ready microservices and RESTful service layers.' },
+        { name: 'Hibernate / JPA', category: 'backend', tag: 'Spring Data JPA', desc: 'ORM entity mapping, query optimization, and transactional persistence.' },
+        { name: 'Angular', category: 'backend', tag: 'Admin UI', desc: 'Responsive administrative interfaces for account & plan workflows.' },
+        { name: 'Apache Kafka', category: 'messaging', tag: 'Event Streaming', desc: 'Asynchronous producers, consumers, and event-driven pipelines.' },
+        { name: 'RabbitMQ', category: 'messaging', tag: 'Message Broker', desc: 'Reliable queuing and distributed service messaging patterns.' },
+        { name: 'MySQL', category: 'messaging', tag: 'Relational DB', desc: 'Structured transactional schemas for telecom, orders & core entities.' },
+        { name: 'MongoDB', category: 'messaging', tag: 'Document Store', desc: 'Flexible document storage for high-volume operational data.' },
+        { name: 'Redis', category: 'messaging', tag: 'In-Memory Cache', desc: 'Low-latency caching for active stock lookups and catalog reads.' },
+        { name: 'AWS', category: 'cloud', tag: 'Cloud Infra', desc: 'Cloud deployment and containerized service hosting on AWS.' },
+        { name: 'Docker', category: 'cloud', tag: 'Containers', desc: 'Consistent container packaging across dev, test, and prod stages.' },
+        { name: 'Kubernetes', category: 'cloud', tag: 'Orchestration', desc: 'Scalable container orchestration and resilient cluster operations.' },
+        { name: 'Jenkins', category: 'cloud', tag: 'CI / CD', desc: 'Automated build, test, and deployment pipelines.' },
+        { name: 'GCP', category: 'cloud', tag: 'Cloud Platform', desc: 'Google Cloud experience across modern cloud environments.' },
+        { name: 'JUnit', category: 'cloud', tag: 'Unit Testing', desc: 'Automated test suites verifying service logic and edge cases.' },
+        { name: 'Mockito', category: 'cloud', tag: 'Mocking Framework', desc: 'Isolated dependency mocking for reliable microservice unit tests.' }
+      ];
+
+      // -----------------------------------------------------------------------
+      // 2. WORK EXPERIENCE DATA (4 engagements across Verizon, Siemens, Cigna, Walmart)
+      // -----------------------------------------------------------------------
+      const EXPERIENCES = [
+        {
+          id: 'verizon',
+          role: 'Senior Software Engineer',
+          company: 'IT Consulting Integrated',
+          client: 'Verizon Communications',
+          domain: 'Telecom',
+          period: 'Aug 2025 – Oct 2026',
+          teamSize: 'Team size: 10',
+          modules: [
+            'Customer account management',
+            'Service activation',
+            'Subscription billing',
+            'Plan management',
+            'Service requests'
+          ],
+          highlights: [
+            'Developed scalable customer and service management microservices using Java, Spring Boot, Hibernate, and MySQL for enterprise telecom operations.',
+            'Engineered core backend modules for customer account management, automated service activation, subscription billing, and plan management workflows.',
+            'Architected high-throughput RESTful APIs on AWS containerized infrastructure to support reliable communication between distributed telecom microservices.',
+            'Integrated Apache Kafka pipelines for asynchronous event-driven messaging across end-to-end service request processing lifecycles.',
+            'Built responsive administrative user interfaces in Angular to streamline customer account maintenance and plan configuration tasks.'
+          ],
+          stack: ['Java', 'Spring Boot', 'Microservices', 'Angular', 'MySQL', 'Hibernate', 'RESTful APIs', 'Apache Kafka', 'JUnit']
+        },
+        {
+          id: 'siemens',
+          role: 'Senior Software Engineer',
+          company: 'Horizontal',
+          client: 'Siemens',
+          domain: 'Industrial Enterprise',
+          period: 'Apr 2025 – Jul 2025',
+          teamSize: 'Team size: 4',
+          projectTitle: 'Product Documentation Tool (PDT)',
+          modules: [
+            'Document validation',
+            'Automated PDF content extraction',
+            'Document lifecycle control',
+            'Bulk upload',
+            'Hyperlink verification',
+            'Multi-format export operations'
+          ],
+          highlights: [
+            'Enhanced enterprise document management platform using Java, Spring Boot, and Spring Data JPA for governance.',
+            'Built REST APIs for document validation, automated PDF content extraction, and lifecycle control.',
+            'Created bulk upload modules and hyperlink verification engines for multi-format document workflows.',
+            'Engineered streaming export operations supporting Excel, CSV, and ZIP formats for large-scale administrative operations.',
+            'Integrated container workflows using Docker and managed deployments across internal development and production stages.'
+          ],
+          stack: ['Java', 'Spring Boot', 'Spring Data JPA', 'REST APIs', 'Docker', 'Excel', 'CSV', 'ZIP']
+        },
+        {
+          id: 'cigna',
+          role: 'Software Engineer',
+          company: 'SYSQIT Solutions',
+          client: 'Cigna',
+          domain: 'Insurance',
+          period: 'Jun 2023 – Mar 2025',
+          teamSize: 'Team size: 8',
+          projectTitle: 'Cigna Insurance Claims & Policy Management Application',
+          modules: [
+            'Policy enrollment',
+            'Member registration',
+            'Claims submission',
+            'Status tracking'
+          ],
+          highlights: [
+            'Built insurance backend workflows supporting policy enrollment, member registration, claims submission, and status tracking using Java, Spring Boot, and Microservices.',
+            'Designed secure data transfer models across microservices to protect sensitive member medical and policy information in the Cigna platform.',
+            'Established Kafka message listeners to trigger downstream claims verification processes on policy event updates and workflow changes.',
+            'Performed extensive unit testing using JUnit and Mockito to ensure application quality, reliability, and defect-free code releases.'
+          ],
+          stack: ['Java', 'Spring Boot', 'Microservices', 'Apache Kafka', 'JUnit', 'Mockito']
+        },
+        {
+          id: 'walmart',
+          role: 'Software Engineer',
+          company: 'SYSQIT Solutions',
+          client: 'Walmart Inc.',
+          domain: 'Retail',
+          period: 'Nov 2021 – Jun 2023',
+          teamSize: 'Team size: 8',
+          projectTitle: 'Omnichannel Retail Order & Fulfillment Platform',
+          metricBadge: '30% Fewer System Errors · +25% Performance',
+          modules: [
+            'Product microservices',
+            'Cart microservices',
+            'Order microservices',
+            'Inventory microservices',
+            'Payment microservices'
+          ],
+          highlights: [
+            'Engineered scalable microservices using Java and Spring Boot across Product, Cart, Inventory, and Payment modules.',
+            'Built RESTful APIs to streamline product cataloging, cart handling, and end-to-end retail workflows.',
+            'Implemented Redis caching for active stock lookups and catalog retrieval to minimize database latency.',
+            'Configured Apache Kafka messaging pipelines for real-time inventory synchronization across automated order fulfillment flows.',
+            'Coordinated payment and fulfillment backend services to enable seamless transaction processing among distributed microservices.',
+            'Deployed a software update, resulting in a 30% reduction in system errors and improving application performance by 25%.'
+          ],
+          stack: ['Java', 'Spring Boot', 'Microservices', 'RESTful APIs', 'Redis', 'Apache Kafka', 'Payment & Inventory']
+        }
+      ];
+
+      // -----------------------------------------------------------------------
+      // 3. TOAST NOTIFICATION & CLIPBOARD HELPER
+      // -----------------------------------------------------------------------
+      let toastTimeout = null;
+      function showToast(message) {
+        const banner = document.getElementById('toast-banner');
+        const msgEl = document.getElementById('toast-message');
+        if (!banner || !msgEl) return;
+        msgEl.textContent = message;
+        banner.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 2800);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const tempInput = document.createElement('input');
+          tempInput.value = text;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast(`Copied "${text}" to clipboard`);
+        } catch (err) {
+          showToast('Unable to copy automatically');
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. RENDER TECH STACK & FILTER CONTROLS
+      // -----------------------------------------------------------------------
+      const skillsGrid = document.getElementById('skills-grid');
+      const filterButtons = document.querySelectorAll('.skill-filter-btn');
+
+      function renderSkills(filter) {
+        if (!skillsGrid) return;
+        const filtered = filter === 'all' ? SKILLS : SKILLS.filter((s) => s.category === filter);
+        skillsGrid.innerHTML = filtered
+          .map(
+            (skill) => `
+          <article class="glass-card glass-card-hover flex flex-col justify-between p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-semibold text-white">${skill.name}</h3>
+                <span class="rounded-md border border-sky-400/25 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] text-sky-300">
+                  ${skill.tag}
+                </span>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-300">${skill.desc}</p>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter') || 'all';
+          filterButtons.forEach((b) => {
+            b.classList.remove('border-sky-400', 'bg-sky-500/20', 'text-sky-200');
+            b.classList.add('border-slate-700/80', 'bg-slate-900/70', 'text-slate-300');
+          });
+          btn.classList.remove('border-slate-700/80', 'bg-slate-900/70', 'text-slate-300');
+          btn.classList.add('border-sky-400', 'bg-sky-500/20', 'text-sky-200');
+          renderSkills(filter);
+        });
+      });
+
+      renderSkills('all');
+
+      // -----------------------------------------------------------------------
+      // 5. RENDER INTERACTIVE WORK EXPERIENCE TABS & DETAIL VIEW
+      // -----------------------------------------------------------------------
+      const tabsContainer = document.getElementById('experience-tabs');
+      const detailContainer = document.getElementById('experience-detail');
+      let activeExpId = EXPERIENCES[0].id;
+
+      function renderExperienceTabs() {
+        if (!tabsContainer) return;
+        tabsContainer.innerHTML = EXPERIENCES.map((exp) => {
+          const isActive = exp.id === activeExpId;
+          return `
+            <button type="button" role="tab" aria-selected="${isActive}" data-exp-id="${exp.id}"
+                    class="exp-tab-btn w-full rounded-xl border p-4 text-left transition ${
+                      isActive
+                        ? 'border-sky-400/60 bg-sky-500/15 shadow-glow'
+                        : 'border-slate-800/90 bg-slate-900/65 hover:border-slate-700 hover:bg-slate-900/90'
+                    }">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-white">${exp.client}</span>
+                <span class="rounded-md bg-slate-800/90 px-2 py-0.5 font-mono text-[10px] text-sky-300">${exp.domain}</span>
+              </div>
+              <div class="mt-1 text-xs font-medium text-slate-300">${exp.role} · ${exp.company}</div>
+              <div class="mt-1.5 font-mono text-[11px] text-slate-400">${exp.period}</div>
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.exp-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeExpId = btn.getAttribute('data-exp-id');
+            renderExperienceTabs();
+            renderExperienceDetail();
+          });
+        });
+      }
+
+      function renderExperienceDetail() {
+        if (!detailContainer) return;
+        const exp = EXPERIENCES.find((e) => e.id === activeExpId) || EXPERIENCES[0];
+
+        detailContainer.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md bg-sky-500/15 px-2.5 py-0.5 font-mono text-xs text-sky-300">${exp.domain}</span>
+                <span class="font-mono text-xs text-slate-400">${exp.period}</span>
+                <span class="font-mono text-xs text-slate-400">· ${exp.teamSize}</span>
+              </div>
+              <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">${exp.client} — ${exp.role}</h3>
+              <p class="mt-0.5 text-sm text-slate-400">
+                Organization: <span class="text-slate-200">${exp.company}</span>
+                ${exp.projectTitle ? ` · Project: <span class="text-slate-200">${exp.projectTitle}</span>` : ''}
+              </p>
+            </div>
+            ${
+              exp.metricBadge
+                ? `<div class="rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-2 font-mono text-xs font-semibold text-emerald-300">
+                     ${exp.metricBadge}
+                   </div>`
+                : ''
+            }
+          </div>
+
+          <div class="mt-5">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400">Worked Modules</h4>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              ${exp.modules
+                .map(
+                  (mod) =>
+                    `<span class="rounded-lg border border-slate-800 bg-slate-950/75 px-3 py-1 text-xs text-slate-200">${mod}</span>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400">Key Responsibilities & Impact</h4>
+            <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-300">
+              ${exp.highlights
+                .map(
+                  (item) => `
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span>
+                  <span>${item}</span>
+                </li>
+              `
+                )
+                .join('')}
+            </ul>
+          </div>
+
+          <div class="mt-6 border-t border-slate-800/90 pt-5">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400">Tech Stack</h4>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              ${exp.stack
+                .map(
+                  (tech) =>
+                    `<span class="rounded-md border border-sky-400/25 bg-sky-500/10 px-2.5 py-1 font-mono text-xs text-sky-300">${tech}</span>`
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      renderExperienceTabs();
+      renderExperienceDetail();
+
+      // -----------------------------------------------------------------------
+      // 6. MOBILE NAVIGATION & COPY BUTTONS
+      // -----------------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy');
+          if (val) copyToClipboard(val);
+        });
+      });
+
+      const heroEmailBtn = document.getElementById('copy-email-hero');
+      if (heroEmailBtn) {
+        heroEmailBtn.addEventListener('click', () => copyToClipboard('abbasmirza3204@gmail.com'));
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. THREE.JS 3D MICROSERVICES, KAFKA STREAMS & CONTAINER CLUSTER
+      // -----------------------------------------------------------------------
+      function initThreeBackground() {
         const canvas = document.getElementById('bg-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
+        if (!canvas || typeof THREE === 'undefined') return;
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
+        let renderer, scene, camera;
+        try {
+          scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0x060913, 0.024);
 
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.4;
-                this.vy = (Math.random() - 0.5) * 0.4;
-                this.radius = Math.random() * 1.5 + 1;
-            }
+          camera = new THREE.PerspectiveCamera(
+            55,
+            window.innerWidth / Math.max(1, window.innerHeight),
+            0.1,
+            120
+          );
+          camera.position.set(0, 1.5, 18);
 
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(139, 92, 246, 0.3)';
-                ctx.fill();
-            }
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance'
+          });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.setClearColor(0x060913, 1);
+        } catch (e) {
+          return;
         }
 
-        for (let i = 0; i < 60; i++) particles.push(new Particle());
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.75);
+        scene.add(ambientLight);
 
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
+        const skyLight = new THREE.PointLight(0x38bdf8, 2.2, 45);
+        skyLight.position.set(8, 10, 10);
+        scene.add(skyLight);
 
-        // 2. CURSOR FOLLOWER
-        const cursor = document.getElementById('cursor');
-        window.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
+        const emeraldLight = new THREE.PointLight(0x10b981, 1.8, 45);
+        emeraldLight.position.set(-9, -6, 8);
+        scene.add(emeraldLight);
+
+        // Root group for parallax & scroll motion
+        const clusterGroup = new THREE.Group();
+        scene.add(clusterGroup);
+
+        // Microservice Nodes (Octahedrons + Wireframe Container Cubes)
+        const serviceNodes = [];
+        const nodePositions = [
+          [-5.2, 2.4, -1.5],
+          [0.0, 3.6, -2.5],
+          [5.4, 2.0, -1.0],
+          [-6.0, -2.2, 0.5],
+          [-1.6, -2.8, 1.2],
+          [3.2, -2.5, 0.0],
+          [6.2, -1.5, -2.0],
+          [0.4, 0.2, -4.5]
+        ];
+
+        const nodeColors = [0x38bdf8, 0x10b981, 0x38bdf8, 0xf59e0b, 0x38bdf8, 0x10b981, 0x818cf8, 0x38bdf8];
+
+        nodePositions.forEach((pos, idx) => {
+          const group = new THREE.Group();
+          group.position.set(pos[0], pos[1], pos[2]);
+
+          const coreGeo = new THREE.OctahedronGeometry(0.55, 0);
+          const coreMat = new THREE.MeshStandardMaterial({
+            color: nodeColors[idx % nodeColors.length],
+            emissive: nodeColors[idx % nodeColors.length],
+            emissiveIntensity: 0.25,
+            roughness: 0.25,
+            metalness: 0.7
+          });
+          const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+          group.add(coreMesh);
+
+          // Container boundary cage around microservice node
+          const cageGeo = new THREE.BoxGeometry(1.35, 1.35, 1.35);
+          const cageMat = new THREE.MeshBasicMaterial({
+            color: 0x38bdf8,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.16
+          });
+          const cageMesh = new THREE.Mesh(cageGeo, cageMat);
+          group.add(cageMesh);
+
+          clusterGroup.add(group);
+          serviceNodes.push({
+            group,
+            coreMesh,
+            cageMesh,
+            baseY: pos[1],
+            phase: idx * 0.85,
+            speed: 0.65 + (idx % 3) * 0.2
+          });
         });
 
-        // 3. TYPING EFFECT
-        const words = ["Java Developer", "Spring Boot Engineer", "Microservices Architect"];
-        let i = 0, timer;
-
-        function typingEffect() {
-            let word = words[i].split("");
-            var loopTyping = function() {
-                if (word.length > 0) {
-                    document.getElementById('type-target').innerHTML += word.shift();
-                } else {
-                    setTimeout(deletingEffect, 2000);
-                    return false;
-                }
-                timer = setTimeout(loopTyping, 100);
-            };
-            loopTyping();
-        }
-
-        function deletingEffect() {
-            let word = words[i].split("");
-            var loopDeleting = function() {
-                if (word.length > 0) {
-                    word.pop();
-                    document.getElementById('type-target').innerHTML = word.join("");
-                } else {
-                    if (words.length > (i + 1)) { i++; } else { i = 0; }
-                    setTimeout(typingEffect, 500);
-                    return false;
-                }
-                timer = setTimeout(loopDeleting, 50);
-            };
-            loopDeleting();
-        }
-        typingEffect();
-
-        // 4. SCROLL REVEAL ANIMATION
-        function reveal() {
-            const reveals = document.querySelectorAll('.reveal');
-            reveals.forEach(el => {
-                const windowHeight = window.innerHeight;
-                const elementTop = el.getBoundingClientRect().top;
-                if (elementTop < windowHeight - 100) {
-                    el.classList.add('active');
-                }
-            });
-        }
-        window.addEventListener('scroll', reveal);
-        reveal();
-
-        // 5. 3D CARD TILT EFFECT
-        document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                
-                card.style.transform = `rotateX(${-y / 15}deg) rotateY(${x / 15}deg)`;
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `rotateX(0deg) rotateY(0deg)`;
-            });
+        // Event-Driven Kafka Stream Rings & Connections
+        const streamRings = [];
+        const ringGeo = new THREE.TorusGeometry(6.8, 0.018, 10, 110);
+        const ringMat1 = new THREE.MeshBasicMaterial({
+          color: 0x10b981,
+          transparent: true,
+          opacity: 0.22
         });
-    </script>
+        const ring1 = new THREE.Mesh(ringGeo, ringMat1);
+        ring1.rotation.x = Math.PI * 0.36;
+        ring1.rotation.y = Math.PI * 0.12;
+        clusterGroup.add(ring1);
+        streamRings.push({ mesh: ring1, rotX: 0.0012, rotY: 0.002 });
+
+        const ring2Geo = new THREE.TorusGeometry(9.2, 0.015, 10, 120);
+        const ring2Mat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.14
+        });
+        const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+        ring2.rotation.x = -Math.PI * 0.28;
+        ring2.rotation.z = Math.PI * 0.18;
+        clusterGroup.add(ring2);
+        streamRings.push({ mesh: ring2, rotX: -0.001, rotY: 0.0015 });
+
+        // Connecting Mesh Lines between Service Nodes
+        const linePoints = [];
+        for (let i = 0; i < nodePositions.length; i++) {
+          for (let j = i + 1; j < nodePositions.length; j++) {
+            const dx = nodePositions[i][0] - nodePositions[j][0];
+            const dy = nodePositions[i][1] - nodePositions[j][1];
+            const dz = nodePositions[i][2] - nodePositions[j][2];
+            const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (dist < 7.8) {
+              linePoints.push(
+                new THREE.Vector3(nodePositions[i][0], nodePositions[i][1], nodePositions[i][2]),
+                new THREE.Vector3(nodePositions[j][0], nodePositions[j][1], nodePositions[j][2])
+              );
+            }
+          }
+        }
+        const linesGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
+        const linesMat = new THREE.LineBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.16
+        });
+        const meshLines = new THREE.LineSegments(linesGeo, linesMat);
+        clusterGroup.add(meshLines);
+
+        // Event Message Particles traveling in 3D space
+        const particleCount = 260;
+        const pPositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          pPositions[i * 3] = (Math.random() - 0.5) * 26;
+          pPositions[i * 3 + 1] = (Math.random() - 0.5) * 16;
+          pPositions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        const pMat = new THREE.PointsMaterial({
+          color: 0x38bdf8,
+          size: 0.09,
+          transparent: true,
+          opacity: 0.65
+        });
+        const eventParticles = new THREE.Points(pGeo, pMat);
+        clusterGroup.add(eventParticles);
+
+        // Mouse Parallax & Scroll State
+        let targetMouseX = 0;
+        let targetMouseY = 0;
+        let currentMouseX = 0;
+        let currentMouseY = 0;
+        let scrollProgress = 0;
+
+        window.addEventListener(
+          'mousemove',
+          (e) => {
+            targetMouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+            targetMouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          },
+          { passive: true }
+        );
+
+        function handleResize() {
+          if (!renderer || !camera) return;
+          const w = window.innerWidth;
+          const h = Math.max(1, window.innerHeight);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        }
+
+        window.addEventListener('resize', handleResize);
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const elapsed = clock.getElapsedTime();
+
+          // Smooth interpolation for mouse parallax
+          currentMouseX += (targetMouseX - currentMouseX) * 0.04;
+          currentMouseY += (targetMouseY - currentMouseY) * 0.04;
+
+          // Scroll-reactive camera & cluster shift
+          clusterGroup.position.y = -scrollProgress * 3.2;
+          clusterGroup.rotation.y = currentMouseX * 0.24 + scrollProgress * 0.55;
+          clusterGroup.rotation.x = -currentMouseY * 0.16 + scrollProgress * 0.25;
+
+          camera.position.x = currentMouseX * 1.4;
+          camera.position.y = 1.5 - currentMouseY * 1.0 - scrollProgress * 1.2;
+          camera.lookAt(0, -scrollProgress * 2.2, -1);
+
+          // Animate service nodes
+          serviceNodes.forEach((node) => {
+            node.group.position.y = node.baseY + Math.sin(elapsed * node.speed + node.phase) * 0.28;
+            node.coreMesh.rotation.y += 0.008;
+            node.coreMesh.rotation.x += 0.004;
+            node.cageMesh.rotation.y -= 0.005;
+          });
+
+          // Animate event stream rings & particles
+          streamRings.forEach((r) => {
+            r.mesh.rotation.x += r.rotX;
+            r.mesh.rotation.y += r.rotY;
+          });
+
+          eventParticles.rotation.y = elapsed * 0.03;
+
+          renderer.render(scene, camera);
+        }
+
+        animate();
+      }
+
+      window.addEventListener('load', initThreeBackground);
+    })();
+  </script>
 </body>
 </html>
